@@ -1,15 +1,17 @@
 # Evidex
 
-Evidex evaluates how supplying FEVER-designated evidence changes claim-verification predictions. The paired study contains 40,000 predictions on 10,000 claims; the corrected manuscript examines 226 distinct correct-to-wrong regressions.
+Evidex measures how adding FEVER-designated evidence changes fact-verification answers. The current study records 180,000 valid responses across 10,000 balanced FEVER development records, two GPT-5.4 variants, three prompt conditions and three fresh requests per condition.
 
-**Read the current paper:** [PDF](paper_corrected_draft/evidex-corrected-draft.pdf), [editable Word](paper_corrected_draft/evidex-corrected-draft.docx), and [LaTeX source](paper_corrected_draft/main.tex). The older manuscript in `historical/paper/` contains withdrawn adjudication claims and is retained as part of the research record.
+**Manuscript status.** The December 14, 2026 revision, *Adding Evidence Raised Large Language Models' Accuracy and Reversed Some Correct Answers on a Fact-Checking Benchmark*, by Chimdumebi Mitchell Nebolisa and Jessica Udry, is under faculty review. The [October 17 public manuscript package](https://github.com/ChimdumebiNebolisa/Evidex/blob/e85f7bf630ff1e80d7968d0bb0515916efb504f3/paper/revisions/2026-10-17-final/README.md) contains the earlier Word, PDF, LaTeX and S1–S5 supplements. See [current status](docs/CURRENT_STATUS.md) for the version history.
+
+At repetition 1, adding evidence raised GPT-5.4 accuracy from 88.58% to 96.17% and GPT-5.4-mini accuracy from 84.90% to 95.45%. It also produced 98 and 145 losses of correct answers, respectively. Across three matched requests, losses recurred in every evidence comparison in 186 model–record cases across 160 distinct records. These are matches to fixed benchmark labels. See the [frozen October results bundle](https://github.com/ChimdumebiNebolisa/Evidex/tree/3893a57e6f9addadf2b2fcd2d5a4e7251abcb677/replacement_predictor_v1/published/full3-2026-10-17) for denominators and uncertainty.
 
 ## Repository map
 
 ```mermaid
 flowchart LR
-  subgraph current["Current work"]
-    paper["paper_corrected_draft/<br/>corrected manuscript"]
+  subgraph prior["Earlier paired study and correction"]
+    paper["paper_corrected_draft/<br/>October 11 draft"]
     corr["corrections_v2/<br/>repaired Stage C, amendment, analyses"]
     ana["analysis_v2/<br/>paired behavioral and NLI analysis"]
   end
@@ -39,12 +41,12 @@ flowchart LR
 
 | Directory | Contents |
 |---|---|
-| `paper_corrected_draft/` | Current manuscript, generated tables and figures |
+| `paper_corrected_draft/` | October 11 draft, generated tables and figures |
 | `corrections_v2/` | Evidence repair, fixed packets, accepted Stage C outputs, amendment and analyses |
 | `analysis_v2/` | Paired behavioral analysis and NLI diagnostics |
-| `silver_adjudication_v1/` | Historical A/B judges and supporting panels |
+| `silver_adjudication_v1/` | Historical judge panels, including withdrawn mechanism estimates |
 | `historical/inputs/` | FEVER sample and provenance files |
-| `historical/experiment/` | Full 10,000-claim experiment runs and predictions |
+| `historical/experiment/` | Earlier 10,000-claim experiment runs and predictions |
 | `historical/behavioral_results/` | Original summary tables and error cases |
 | `historical/pilot/` | Earlier 1,000-claim and pilot artifacts |
 | `historical/pipeline/` | Original behavior-study scripts, preserved byte-for-byte |
@@ -54,9 +56,9 @@ flowchart LR
 | `tools/` | Layout verifier and frozen-commit runner |
 | `scripts/` | Headline verifier, test runner and repository inventory |
 
-The root was organized after the scientific record was frozen. The original artifact tag `evidex-artifact-v1` and pre-layout correction commit `33121b7` remain unchanged. [The migration record](docs/post_judgment/LAYOUT_MIGRATION_2026-09-28.md) explains how relocated bytes and old commands are checked. This branch changes presentation paths, not the predictions or judgments.
+The root was organized after the scientific record was frozen. The original artifact tag `evidex-artifact-v1` and pre-layout correction commit `33121b7` remain unchanged. [The migration record](docs/post_judgment/LAYOUT_MIGRATION_2026-09-28.md) explains how relocated bytes and old commands are checked. The map above describes the earlier study files in this checkout. The pinned October links lead to the three-condition study used in the December manuscript.
 
-## Check the record
+## Check the earlier study record
 
 ```bash
 python tools/verify_layout.py
